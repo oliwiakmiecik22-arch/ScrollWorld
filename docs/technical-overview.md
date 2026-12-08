@@ -67,7 +67,7 @@ The approved visual master is `assets/video/cocktail-world-master-v2.mp4`. The b
 
 Both files are 81.000 seconds, 1920×1080, 24 fps, H.264. The scroll encode contains a keyframe every 12 frames (0.5 seconds), making repeated forward and reverse browser seeking substantially more responsive than the irregular-GOP master.
 
-The portal intro and approved Mai Tai woman/laser replacement were assembled into a new master without overwriting source clips. More detail is available in [the Magnific workflow](docs/magnific-workflow.md).
+The portal intro and approved Mai Tai woman/laser replacement were assembled into a new master without overwriting source clips. More detail is available in [the Magnific workflow](magnific-workflow.md).
 
 ## Accessibility
 
@@ -81,11 +81,11 @@ The portal intro and approved Mai Tai woman/laser replacement were assembled int
 
 ## Research and Planning
 
-- [Interaction research](docs/research.md)
-- [Final project plan](docs/project-plan.md)
-- [Magnific production workflow](docs/magnific-workflow.md)
-- [AI-assisted production workflow](docs/ai-workflow.md)
-- [Submission audit](docs/submission-audit.md)
+- [Interaction research](research.md)
+- [Final project plan](project-plan.md)
+- [Magnific production workflow](magnific-workflow.md)
+- [AI-assisted production workflow](ai-workflow.md)
+- [Submission audit](submission-audit.md)
 
 The root-level concept, storyboard, art-direction, asset-plan, and original technical-plan files are retained as historical pre-production artifacts. The documents above describe the final eight-cocktail implementation.
 
