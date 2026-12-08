@@ -53,7 +53,7 @@ Journey entries move to the configured hero peaks without reloading the page, sw
 ## Technology
 
 - React 18
-- Vite 5
+- Vite 6
 - GSAP 3 and ScrollTrigger
 - Semantic HTML and responsive CSS
 - Magnific
