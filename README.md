@@ -6,6 +6,12 @@ A scroll-driven cinematic journey through eight cocktail worlds, combining gener
 
 ![The opening visual for THE SIP](assets/images/intro-poster.webp)
 
+## Entry screen
+
+![THE SIP entry screen on desktop, showing the age gate](docs/images/entry-desktop.jpg)
+
+[View the mobile entry screen](docs/images/entry-mobile.jpg)
+
 ## Experience
 
 Scroll forward or backward through one continuous film. A journey index lets visitors jump between cocktails; history and recipe panels offer context without interrupting the visual sequence.
