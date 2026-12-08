@@ -4,13 +4,9 @@ A scroll-driven cinematic journey through eight cocktail worlds, combining gener
 
 [Explore the live experience](https://oliwiakmiecik22-arch.github.io/ScrollWorld/) · [Technical overview](docs/technical-overview.md) · [AI workflow](docs/ai-workflow.md)
 
-![The opening visual for THE SIP](assets/images/intro-poster.webp)
+![THE SIP Negroni scene, with cocktail controls over a cinematic world](docs/images/negroni-desktop.jpg)
 
-## Entry screen
-
-![THE SIP entry screen on desktop, showing the age gate](docs/images/entry-desktop.jpg)
-
-[View the mobile entry screen](docs/images/entry-mobile.jpg)
+[View the mobile scene](docs/images/negroni-mobile.jpg) · [See the Margarita world](docs/images/margarita-desktop.jpg)
 
 ## Experience
 
