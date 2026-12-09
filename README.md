@@ -12,6 +12,14 @@ THE SIP is an immersive scroll-driven journey through classic cocktails where ev
 
 The visitor moves through one continuous Magnific master film while the page maps scroll position to cinematic time. The result is neither a recipe catalogue nor eight separate pages: it is one reversible visual descent with optional history and recipe details.
 
+## Screens and motion
+
+Desktop opening and the Negroni chapter on mobile:
+
+<img src="docs/images/the-sip-desktop.webp" alt="THE SIP opening portal on desktop" width="640"> <img src="docs/images/the-sip-mobile.webp" alt="Negroni chapter on a mobile screen" width="190">
+
+[Watch the scroll-driven journey](docs/images/the-sip-scroll.webm) (short WebM recording, 2.7 MB). The screenshots and recording were captured from the running application.
+
 ## Purpose
 
 The project explores how scrolling can become an editorial and cinematic control. It introduces classic cocktails, their stories, and their preparation while keeping generated visual storytelling at the center of the experience.
@@ -20,21 +28,9 @@ The project explores how scrolling can become an editorial and cinematic control
 
 ## Experience
 
-Portal  
-→ Negroni — Temptation  
-→ Dirty Martini — Provocation  
-→ Margarita — Desire  
-→ Mai Tai — Excess  
-→ Manhattan — Power  
-→ Espresso Martini — Obsession  
-→ Old Fashioned — Authority  
-→ French 75 — Spark  
-→ final portal  
-→ black ending / return
+Scroll through the opening portal and eight cocktail worlds in order: Negroni, Dirty Martini, Margarita, Mai Tai, Manhattan, Espresso Martini, Old Fashioned, and French 75.
 
-The opening explicitly asks the visitor to scroll. A persistent THE SIP navigation bar can return to the portal, open an eight-entry Journey index, or show the concise About panel.
-
-At each cocktail hero moment, a contextual HUD displays the cocktail label plus closed History and Recipe controls. Information opens only when requested, one panel at a time. At the end, the final portal fades to black before the closing message and ENTER AGAIN control appear.
+Story and Recipe open optional reading panels for each cocktail. After the final portal, an eight-world archive lets visitors return to a selected cocktail; Replay returns to the beginning.
 
 ## Visual Direction
 
@@ -44,11 +40,7 @@ The approved Magnific footage is the visual source of truth. The website does no
 
 ## Interaction
 
-ScrollTrigger converts page progress into a target time in one persistent 81-second video. A requestAnimationFrame controller interpolates toward that target and updates `video.currentTime`. Scrolling down moves forward; scrolling up moves through the same footage and HUD sequence in reverse.
-
-The page uses 38 viewport heights. The video reaches its final frame at 94% of the scroll runway; the final 6% holds that frame while a page-level black layer fades in.
-
-Journey entries move to the configured hero peaks without reloading the page, swapping the source, or restarting the player.
+ScrollTrigger maps page progress to one persistent 81-second video. Scrolling forward and backward seeks through the same film. The archive expands a selected image before returning to its corresponding point in the film. On mobile, a smaller video encode is used; reduced-motion mode presents still images instead.
 
 ## Technology
 
@@ -71,13 +63,10 @@ The portal intro and approved Mai Tai woman/laser replacement were assembled int
 
 ## Accessibility
 
-- All controls are semantic buttons.
-- Keyboard focus is visibly styled.
-- `aria-expanded` and `aria-controls` communicate disclosure state.
-- Escape closes Journey, About, History, and Recipe.
-- History and Recipe never depend on hover.
-- Mobile layouts avoid horizontal overflow.
-- `prefers-reduced-motion: reduce` removes looping decorative movement and simplifies transitions while preserving navigation and content access.
+- Story and recipe controls are buttons and do not depend on hover.
+- Escape closes the reading panel; keyboard focus returns to its opener.
+- Reduced-motion mode offers the cocktail worlds as still images with the same reading controls.
+- Age acknowledgement and the storage notice are presented before the journey.
 
 ## Research and Planning
 
