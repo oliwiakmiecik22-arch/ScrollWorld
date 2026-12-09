@@ -1,5 +1,11 @@
-export function selectExperienceVideo({ viewportWidth, saveData }, sources) {
-  return viewportWidth <= 900 || saveData ? sources.mobile : sources.desktop;
+const MOBILE_VIDEO_MAX_WIDTH = 820;
+const LOW_MEMORY_DEVICE_GB = 4;
+
+export function selectExperienceVideo({ viewportWidth, saveData = false, deviceMemory }, sources) {
+  const lowMemoryDevice = Number.isFinite(deviceMemory) && deviceMemory <= LOW_MEMORY_DEVICE_GB;
+  return viewportWidth <= MOBILE_VIDEO_MAX_WIDTH || saveData || lowMemoryDevice
+    ? sources.mobile
+    : sources.desktop;
 }
 
 export function getExperienceMode(reduceMotion) {
