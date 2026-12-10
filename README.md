@@ -6,7 +6,7 @@ A scroll-driven cinematic journey through eight cocktail worlds, combining gener
 
 ![THE SIP Negroni scene, with cocktail controls over a cinematic world](docs/images/negroni-desktop.jpg)
 
-[View the mobile scene](docs/images/negroni-mobile.jpg) · [See the Margarita world](docs/images/margarita-desktop.jpg)
+[View the mobile scene](docs/images/negroni-mobile.jpg) · [See the Margarita world](docs/images/margarita-desktop.jpg) · [Watch the scroll recording](docs/images/the-sip-scroll.webm) (2.7 MB)
 
 ## Experience
 
