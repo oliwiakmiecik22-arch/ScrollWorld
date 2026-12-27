@@ -1,9 +1,10 @@
-const MOBILE_VIDEO_MAX_WIDTH = 820;
+const MOBILE_VIDEO_MAX_WIDTH = 1440;
+const SLOW_NETWORK_TYPES = new Set(["slow-2g", "2g", "3g"]);
 const LOW_MEMORY_DEVICE_GB = 4;
 
-export function selectExperienceVideo({ viewportWidth, saveData = false, deviceMemory }, sources) {
+export function selectExperienceVideo({ viewportWidth, saveData = false, deviceMemory, effectiveType }, sources) {
   const lowMemoryDevice = Number.isFinite(deviceMemory) && deviceMemory <= LOW_MEMORY_DEVICE_GB;
-  return viewportWidth <= MOBILE_VIDEO_MAX_WIDTH || saveData || lowMemoryDevice
+  return viewportWidth <= MOBILE_VIDEO_MAX_WIDTH || saveData || lowMemoryDevice || SLOW_NETWORK_TYPES.has(effectiveType)
     ? sources.mobile
     : sources.desktop;
 }

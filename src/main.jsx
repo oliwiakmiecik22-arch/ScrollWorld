@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { StorageNotice } from "./components/StorageNotice";
 
 // The full journey is the primary experience. Keep the visual studies available
 // only when their explicit preview URL is requested.
@@ -26,7 +27,7 @@ if (params.has("concept") || params.has("concepts")) {
   ({ App: Experience } = await import("./App"));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode><Experience /></React.StrictMode>,
+  <React.StrictMode><Experience />{!params.has("concept") && !params.has("concepts") && !params.has("previous") && <StorageNotice />}</React.StrictMode>,
 );
 
 }

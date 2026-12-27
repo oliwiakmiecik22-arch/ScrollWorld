@@ -422,6 +422,21 @@ function Ending({ layerRef, contentRef, onEnterAgain }) {
   );
 }
 
+function useOutsidePanelDismiss(open, hudRef, close) {
+  useEffect(() => {
+    if (!open) return undefined;
+    function onPointerDown(event) {
+      if (hudRef.current && !hudRef.current.contains(event.target)) {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => document.removeEventListener("pointerdown", onPointerDown, true);
+  }, [open, hudRef, close]);
+}
+
 function CinematicExperience({ onReturnToIntro, initialChapterId = null, onChapterChange, onMediaError }) {
   const [openSection, setOpenSection] = useState(null);
   const [activeChapterId, setActiveChapterId] = useState(null);
@@ -430,6 +445,8 @@ function CinematicExperience({ onReturnToIntro, initialChapterId = null, onChapt
   const [videoSource] = useState(() => selectExperienceVideo({
     viewportWidth: window.innerWidth,
     saveData: navigator.connection?.saveData === true,
+    deviceMemory: navigator.deviceMemory,
+    effectiveType: navigator.connection?.effectiveType,
   }, VIDEO_SOURCES));
   const hudRef = useRef(null);
   const pendingPanelFlipRef = useRef(null);
@@ -537,6 +554,9 @@ function CinematicExperience({ onReturnToIntro, initialChapterId = null, onChapt
     if (!openPanel) lastPanelTriggerRef.current = trigger ?? null;
     setOpenPanel(nextPanel);
   }, [openPanel]);
+
+  const dismissOutside = useCallback(() => togglePanel(null), [togglePanel]);
+  useOutsidePanelDismiss(Boolean(openPanel), hudRef, dismissOutside);
 
   const closeTransientUi = useCallback(() => {
     setOpenSection(null);
@@ -962,6 +982,8 @@ function ReducedMotionExperience({ onReturnToIntro, initialChapterId = null, onC
     if (!openPanel) lastPanelTriggerRef.current = trigger ?? null;
     setOpenPanel(nextPanel);
   }, [closePanel, openPanel]);
+
+  useOutsidePanelDismiss(panelOpen, hudRef, closePanel);
 
   useLayoutEffect(() => {
     if (openPanel) hudRef.current?.querySelector(`.panel-tabs button[aria-pressed='true']`)?.focus({ preventScroll: true });
