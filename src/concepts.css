@@ -101,3 +101,6 @@
 @media(prefers-reduced-motion:reduce){.archive-transition{display:none}}
 /* A decoded chapter still remains behind the master if video compositing is delayed. */
 .concept-frame{background-position:center;background-size:cover;background-repeat:no-repeat}
+/* Keep the privacy notice compact without blocking the experience. */
+.storage-backdrop{background:transparent;pointer-events:none}.storage-notice{pointer-events:auto}
+@media(max-width:700px){.detail-sheet{width:calc(100% - 24px)}}

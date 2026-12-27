@@ -16,7 +16,9 @@ test("selectExperienceVideo uses the mobile encode for narrow or data-saving dev
 
   assert.equal(selectExperienceVideo({ viewportWidth: 390, saveData: false }, sources), "mobile.mp4");
   assert.equal(selectExperienceVideo({ viewportWidth: 1440, saveData: true }, sources), "mobile.mp4");
-  assert.equal(selectExperienceVideo({ viewportWidth: 1440, saveData: false }, sources), "desktop.mp4");
+  assert.equal(selectExperienceVideo({ viewportWidth: 1440, saveData: false }, sources), "mobile.mp4");
+  assert.equal(selectExperienceVideo({ viewportWidth: 1920, saveData: false }, sources), "desktop.mp4");
+  assert.equal(selectExperienceVideo({ viewportWidth: 1920, effectiveType: "3g" }, sources), "mobile.mp4");
 });
 
 test("getExperienceMode replaces the pinned video journey when reduced motion is requested", () => {
