@@ -14,7 +14,7 @@ import o from '../assets/images/reduced-motion/old-fashioned.webp';
 import f from '../assets/images/reduced-motion/french-75.webp';
 import './concepts.css';
 import { cocktailContent } from './cocktailContent';
-import { timeAtProgress } from './scrollTimeline';
+import { timeAtProgress, nextSeekTime } from './scrollTimeline';
 import { chapterProgress } from './archiveModel';
 import { selectExperienceVideo } from './phase1';
 gsap.registerPlugin(ScrollTrigger);
@@ -107,30 +107,36 @@ function Film({variant,open,fail,openDetails}) {
   useEffect(() => {
     const v=video.current, world=run.current; let raf=null, timer=null, last=0, target=0, dead=false, trigger;
 
-    const seek=now=>{
-      raf=null;
-      if(dead || v.readyState<2 || v.seeking) return;
-      const desired=Math.min(80.9583,Math.max(0,target));
-      if(Math.abs(v.currentTime-desired)<1/48) return;
-      const delay=40-(now-last);
-      if(delay>0){timer=setTimeout(()=>{timer=null;schedule()},delay);return}
-      v.currentTime=desired; last=now;
-    };
-    const schedule=()=>{if(!dead && raf===null && timer===null)raf=requestAnimationFrame(seek)};
-    const ready=()=>{setVideoReady(true);setStatus('');schedule()};
-    const update=self=>{
-      const time=timeAtProgress(self.progress);
-      target=time;v.dataset.time=time.toFixed(2);schedule();
+    const renderFrame=time=>{
       const index=chapters.findIndex(([,start,end])=>time>=start && time<end);
       if(index!==activeRef.current){activeRef.current=index;setActive(index<0?null:index)}
       const opacity=Math.max(0,Math.min(1,(9-time)/3));intro.current.style.opacity=opacity;
       stage.current.style.setProperty('--opening',Math.max(0,Math.min(1,(time-3)/9)));
       titles.current.forEach((el,i)=>{const [,start,end]=chapters[i];const alpha=Math.max(0,Math.min(1,(time-start)/.65,(end-time)/.8));el.style.opacity=alpha;el.style.setProperty('--reveal',alpha)});
+      v.dataset.displayTime=time.toFixed(2);
     };
-    v.addEventListener('loadeddata',ready);v.addEventListener('canplay',ready);v.addEventListener('seeked',schedule);
+    const seek=now=>{
+      raf=null;
+      if(dead || v.readyState<2 || v.seeking) return;
+      const end=Math.min(80.9583,Math.max(0,target));
+      if(Math.abs(v.currentTime-end)<1/48){renderFrame(v.currentTime);return}
+      const delay=40-(now-last);
+      if(delay>0){timer=setTimeout(()=>{timer=null;schedule()},delay);return}
+      const desired=nextSeekTime(v.currentTime,end,last ? now-last : 40);
+      last=now;v.currentTime=desired;
+    };
+    const schedule=()=>{if(!dead && raf===null && timer===null)raf=requestAnimationFrame(seek)};
+    const ready=()=>{setVideoReady(true);setStatus('');renderFrame(v.currentTime);schedule()};
+    const seeked=()=>{renderFrame(v.currentTime);schedule()};
+    const update=self=>{
+      target=timeAtProgress(self.progress);v.dataset.time=target.toFixed(2);
+      if(v.readyState<2)renderFrame(target);
+      schedule();
+    };
+    v.addEventListener('loadeddata',ready);v.addEventListener('canplay',ready);v.addEventListener('seeked',seeked);
     trigger=ScrollTrigger.create({trigger:world,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,onUpdate:update});scrollTrigger.current=trigger;
     if(v.readyState>=2)ready();
-    return()=>{dead=true;trigger.kill();if(raf!==null)cancelAnimationFrame(raf);if(timer!==null)clearTimeout(timer);v.removeEventListener('loadeddata',ready);v.removeEventListener('canplay',ready);v.removeEventListener('seeked',schedule)};
+    return()=>{dead=true;trigger.kill();if(raf!==null)cancelAnimationFrame(raf);if(timer!==null)clearTimeout(timer);v.removeEventListener('loadeddata',ready);v.removeEventListener('canplay',ready);v.removeEventListener('seeked',seeked)};
   },[]);
   return <main><div className="concept-run" ref={run}><div className="concept-stage" ref={stage} tabIndex={-1} role="region" aria-label="Cocktail journey"><div className="concept-frame" style={{backgroundImage:`url(${active === null ? poster : chapters[active][3]})`}}><video ref={video} src={videoSource} poster={poster} preload="auto" muted playsInline aria-hidden="true" style={{opacity:videoReady?1:0}} onError={fail} onWaiting={()=>setStatus('Preparing film…')} onCanPlay={()=>setStatus('')}/></div><div className="concept-intro" ref={intro}><h1>{variant==='b'?<>THE<br/>SIP</>:<>THE SIP<span>.</span></>}</h1><div className="intro-foot"><span>SCROLL TO ENTER ↓</span></div></div>{chapters.map(([name],i)=><div className="concept-title" ref={el=>titles.current[i]=el} key={name} aria-hidden="true"><span className="chapter-index">{String(i+1).padStart(2,'0')} / 08</span><h2 style={{"--fit-size": `${Math.min(15, 85 / (name.length * .9))}vw`}}>{name}</h2></div>)}{active!==null && <div className="chapter-actions"><button aria-label={`Read ${chapters[active][0]} story`} onClick={e=>openDetails(active,'story',e.currentTarget)}>HISTORY <span aria-hidden="true">↗</span></button><button aria-label={`Read ${chapters[active][0]} recipe`} onClick={e=>openDetails(active,'recipe',e.currentTarget)}>RECIPE <span aria-hidden="true">↗</span></button></div>}{status&&<p className="concept-status" role="status">{status}</p>}</div></div><div className="visually-hidden"><h2>The eight worlds</h2><ol>{chapters.map(([name])=><li key={name}>{name}</li>)}</ol></div><End open={open} replay={()=>{window.scrollTo({top:0,behavior:'auto'});stage.current?.focus({preventScroll:true})}} select={index=>{const t=scrollTrigger.current,v=video.current;if(!t||!v)return Promise.resolve();const destination=cocktailContent[index].heroPeak;pendingFocus.current=index;return new Promise(resolve=>{let settled=false;let timeout;const finish=()=>{if(settled)return;settled=true;clearTimeout(timeout);v.removeEventListener('seeked',check);v.removeEventListener('error',finish);resolve()};const check=()=>{if(Math.abs(v.currentTime-destination)<.15&&!v.seeking)finish()};v.addEventListener('seeked',check);v.addEventListener('error',finish,{once:true});timeout=setTimeout(finish,1800);window.scrollTo({top:t.start+(t.end-t.start)*chapterProgress(index),behavior:'auto'});requestAnimationFrame(check)})}}/></main>;
 }
