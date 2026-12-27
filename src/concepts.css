@@ -101,3 +101,8 @@
 @media(prefers-reduced-motion:reduce){.archive-transition{display:none}}
 /* A decoded chapter still remains behind the master if video compositing is delayed. */
 .concept-frame{background-position:center;background-size:cover;background-repeat:no-repeat}
+/* Journey index belongs to the selected cinematic concept. */
+.concept-journey{position:fixed;z-index:35;top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));color:#f8f2e9;font:600 12px Arial,sans-serif;letter-spacing:.1em}.concept .concept-journey-trigger{min-height:44px;padding:12px 18px;border:1px solid #fff9;border-radius:999px;background:#171218d9;color:inherit;cursor:pointer}.concept-journey-panel{position:absolute;right:0;top:52px;width:min(320px,calc(100vw - 40px));max-height:calc(100svh - 90px);overflow:auto;padding:18px;background:#171218;color:#f8f2e9;border:1px solid #aaa}.concept-journey-panel p{font-size:11px;letter-spacing:.12em}.concept .concept-journey-panel button{display:block;width:100%;min-height:44px;margin:0;padding:12px 4px;border:0;border-bottom:1px solid #555;background:none;color:inherit;text-align:left;cursor:pointer;text-transform:uppercase}.concept-journey-panel button span{display:inline-block;width:28px;color:#c1b6c1}.concept .concept-journey-panel button:hover{color:#e7a5d1}
+/* Keep the privacy notice compact without blocking the experience. */
+.storage-backdrop{background:transparent;pointer-events:none}.storage-notice{pointer-events:auto}
+@media(max-width:700px){.detail-sheet{width:calc(100% - 24px)}}
